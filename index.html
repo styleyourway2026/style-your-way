@@ -900,6 +900,13 @@ html[lang="ar"] .section-heading h2 { letter-spacing: 0; }
 }
 
 </style>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<style>
+#pwa-install[hidden] { display: none !important; }
+#pwa-install { position: fixed; z-index: 25; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 16px; border: 0; border-radius: 28px; padding: 11px 16px; color: #f6f4ef; background: #594a3c; font: 600 14px system-ui, sans-serif; box-shadow: 0 4px 16px #27252233; cursor: pointer; }
+@media (min-width: 901px) { #pwa-install { inset-inline-start: calc(var(--side, 240px) + 20px); } }
+</style>
 </head><body>
 <div id="app"></div><div id="overlay-root"></div><div id="toast" role="status" aria-live="polite"></div><noscript>STYLE YOUR WAY requires JavaScript.</noscript>
 <script>
@@ -2688,5 +2695,30 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+</script>
+<button id="pwa-install" type="button" hidden>تثبيت التطبيق</button>
+<script>
+(function () {
+  var promptEvent = null;
+  var button = document.getElementById('pwa-install');
+  var labels = {ar:'تثبيت التطبيق',en:'Install app',fr:'Installer l’application',es:'Instalar aplicación',de:'App installieren',it:'Installa app'};
+  function label() { button.textContent = labels[document.documentElement.lang] || labels.en; }
+  label();
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  window.addEventListener('beforeinstallprompt',function (event) {
+    event.preventDefault();
+    promptEvent = event;
+    label();
+    button.hidden = false;
+  });
+  button.addEventListener('click',async function () {
+    if (!promptEvent) return;
+    var event = promptEvent;
+    promptEvent = null;
+    button.hidden = true;
+    try { await event.prompt(); await event.userChoice; } catch (_) {}
+  });
+  window.addEventListener('appinstalled',function () { promptEvent = null; button.hidden = true; });
+})();
 </script>
 </body></html>
