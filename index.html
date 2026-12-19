@@ -907,6 +907,112 @@ html[lang="ar"] .section-heading h2 { letter-spacing: 0; }
 #pwa-install { position: fixed; z-index: 25; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); inset-inline-start: 16px; border: 0; border-radius: 28px; padding: 11px 16px; color: #f6f4ef; background: #594a3c; font: 600 14px system-ui, sans-serif; box-shadow: 0 4px 16px #27252233; cursor: pointer; }
 @media (min-width: 901px) { #pwa-install { inset-inline-start: calc(var(--side, 240px) + 20px); } }
 </style>
+<style>
+/* Membership surfaces use neutral tones in both existing themes. */
+.member-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 220px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid #444;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(120deg, #141414 5%, #303030 72%, #484848);
+}
+.member-hero-copy { position: relative; z-index: 1; max-width: 620px; }
+.member-kicker, .member-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .055em;
+}
+.member-kicker { color: #d6d6d6; }
+.member-hero h2, .member-plan h2, .member-status h2, .member-lock h2 {
+  margin: 10px 0 5px;
+  line-height: 1.25;
+}
+.member-hero h2 { font-size: clamp(30px, 4vw, 55px); }
+.member-hero p { margin: 0; color: #dedede; line-height: 1.7; }
+.member-art {
+  position: relative;
+  flex: 0 0 clamp(100px, 19vw, 230px);
+  height: 150px;
+  opacity: .85;
+}
+.member-art i {
+  position: absolute;
+  inset: 12% 20%;
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff30, #ffffff08);
+  box-shadow: 0 8px 24px #0003;
+}
+.member-art i:nth-child(1) { transform: translate(-22%, 4%) rotate(-17deg); }
+.member-art i:nth-child(2) { transform: translate(2%, -3%) rotate(0deg); }
+.member-art i:nth-child(3) { transform: translate(23%, 5%) rotate(17deg); }
+.member-plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.member-plan, .member-lock {
+  padding: clamp(20px, 3vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.member-plan { display: flex; flex-direction: column; align-items: flex-start; }
+.member-plan-premium { border: 1px solid var(--ink); }
+.member-label {
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--text);
+  letter-spacing: 0;
+}
+.member-plan-premium .member-label { background: var(--ink); color: var(--on-ink); }
+.member-plan h2 { font-size: clamp(27px, 3vw, 40px); }
+.member-plan h2 small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.member-plan p, .member-status p, .member-lock p, .member-note {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.member-features {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 14px 0 20px;
+  list-style: none;
+  color: var(--text);
+}
+.member-features li { display: flex; align-items: flex-start; gap: 9px; }
+.member-features .icon { flex: 0 0 17px; margin-top: 2px; color: var(--muted); }
+.member-plan .primary { margin-top: auto; }
+.member-note { margin-top: 14px; font-size: 13px; }
+.member-status { max-width: 760px; }
+.member-status h2, .member-lock h2 { font-size: clamp(23px, 3vw, 34px); }
+.member-lock { max-width: 700px; }
+.member-lock .primary { margin-top: 8px; }
+.member-actions { margin-top: 18px; flex-wrap: wrap; }
+.member-checkout-price { font-size: 26px; font-weight: 700; }
+#member-result { color: var(--text); }
+@media (max-width: 700px) {
+  .member-plans { grid-template-columns: 1fr; gap: 12px; }
+  .member-hero { min-height: 160px; }
+  .member-art { flex-basis: 82px; height: 88px; }
+  .member-status .row { align-items: stretch; }
+}
+@media (max-width: 390px) {
+  .member-art { display: none; }
+}
+
+</style>
 </head><body>
 <div id="app"></div><div id="overlay-root"></div><div id="toast" role="status" aria-live="polite"></div><noscript>STYLE YOUR WAY requires JavaScript.</noscript>
 <script>
@@ -2720,5 +2826,223 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
   window.addEventListener('appinstalled',function () { promptEvent = null; button.hidden = true; });
 })();
+</script>
+<script>
+/* Local, simulated membership for the STYLE YOUR WAY studio. */
+(function () {
+  const rows = `
+membershipGroup|العضوية|Membership|Abonnement|Membresía|Mitgliedschaft|Abbonamento
+membership|عضوية Premium|Premium membership|Abonnement Premium|Membresía Premium|Premium-Mitgliedschaft|Abbonamento Premium
+subscription|حالة الاشتراك|Subscription status|État de l’abonnement|Estado de la suscripción|Abo-Status|Stato dell’abbonamento
+memberIntro|اختار العضوية اللي تناسبك وخطط لإطلالاتك.|Choose a membership for your styling studio.|Choisissez une formule pour votre studio de style.|Elige una membresía para tu estudio de estilo.|Wähle eine Mitgliedschaft für dein Stil-Studio.|Scegli un abbonamento per il tuo studio di stile.
+memberHero|مساحة أناقة أوسع|More room for your style|Plus de possibilités de style|Más posibilidades de estilo|Mehr Möglichkeiten für deinen Stil|Più possibilità per il tuo stile
+memberHeroSub|خطط لشهورك وجرّب تنسيقات وألوان جديدة من خزانك.|Plan months ahead and explore new looks and colors from your wardrobe.|Planifiez vos mois et explorez de nouvelles tenues et couleurs.|Planifica meses y explora looks y colores de tu armario.|Plane Monate voraus und entdecke neue Looks und Farben.|Pianifica i mesi ed esplora nuovi look e colori.
+memberFree|مجاني|Free|Gratuit|Gratis|Kostenlos|Gratuito
+memberFreeSub|الأساسيات ديال خزانتك اليومية.|The essentials for your everyday wardrobe.|Les essentiels de votre garde-robe quotidienne.|Lo esencial para tu armario diario.|Das Wichtigste für deinen Alltag.|Gli essenziali per il guardaroba quotidiano.
+memberPremiumSub|أدوات التخطيط والتجربة الإضافية.|Extra tools for planning and experimenting.|Des outils supplémentaires pour planifier et créer.|Herramientas adicionales para planificar y probar.|Zusätzliche Werkzeuge zum Planen und Ausprobieren.|Strumenti aggiuntivi per pianificare e sperimentare.
+memberPerMonth|درهم / شهر|MAD / month|MAD / mois|MAD / mes|MAD / Monat|MAD / mese
+memberForever|بلا رسوم|No fee|Sans frais|Sin coste|Ohne Gebühr|Senza costi
+memberBase|الخزانة والتنسيق اليومي والطقس والمفضلة|Wardrobe, daily styling, weather and favorites|Garde-robe, style quotidien, météo et favoris|Armario, estilo diario, clima y favoritos|Kleiderschrank, Tageslooks, Wetter und Favoriten|Guardaroba, look quotidiani, meteo e preferiti
+memberWeek|التخطيط الأسبوعي|Weekly planning|Planning hebdomadaire|Planificación semanal|Wochenplanung|Pianificazione settimanale
+memberMonth|التخطيط الشهري|Monthly planning|Planning mensuel|Planificación mensual|Monatsplanung|Pianificazione mensile
+memberColors|لوحات ألوان مخصصة|Custom color palettes|Palettes de couleurs personnalisées|Paletas de colores personalizadas|Eigene Farbpaletten|Palette di colori personalizzate
+memberTest|تجربة الاشتراك|Test membership|Tester l’abonnement|Probar membresía|Mitgliedschaft testen|Prova abbonamento
+memberDemo|وضع تجريبي فقط. ما كاين حتى خصم ولا أداء حقيقي.|Test mode only. No real payments or charges.|Mode test uniquement. Aucun paiement ni débit réel.|Solo modo de prueba. Sin pagos ni cargos reales.|Nur Testmodus. Keine echten Zahlungen oder Abbuchungen.|Solo modalità di prova. Nessun pagamento o addebito reale.
+memberCheckout|واجهة الدفع التجريبية|Test checkout|Paiement de test|Pago de prueba|Test-Zahlung|Pagamento di prova
+memberChoose|اختار نتيجة المحاكاة. ما تدخل حتى معلومات بنكية.|Choose a simulated result. Do not enter bank details.|Choisissez un résultat simulé. Ne saisissez aucune donnée bancaire.|Elige un resultado simulado. No introduzcas datos bancarios.|Wähle ein simuliertes Ergebnis. Keine Bankdaten eingeben.|Scegli un esito simulato. Non inserire dati bancari.
+memberSuccess|حاكي أداء ناجح|Simulate success|Simuler une réussite|Simular éxito|Erfolg simulieren|Simula successo
+memberDecline|حاكي أداء مرفوض|Simulate decline|Simuler un refus|Simular rechazo|Ablehnung simulieren|Simula rifiuto
+memberDeclined|المحاكاة ترفضات. العضوية ما تبدلاتش.|The simulated payment was declined. Your membership is unchanged.|Paiement simulé refusé. Votre abonnement est inchangé.|Pago simulado rechazado. Tu membresía no cambió.|Testzahlung abgelehnt. Die Mitgliedschaft bleibt unverändert.|Pagamento simulato rifiutato. L’abbonamento è invariato.
+memberActivated|تفعلت عضوية Premium التجريبية.|Test Premium is active.|Premium de test est activé.|Premium de prueba activado.|Premium-Test ist aktiv.|Premium di prova attivo.
+memberActive|Premium مفعلة|Premium active|Premium actif|Premium activo|Premium aktiv|Premium attivo
+memberEnding|Premium مفعلة حتى نهاية المدة|Premium ends after this period|Premium actif jusqu’à la fin de la période|Premium activo hasta fin del período|Premium endet nach diesem Zeitraum|Premium attivo fino a fine periodo
+memberExpired|انتهات المدة التجريبية|Test period expired|Période de test terminée|Período de prueba finalizado|Testzeitraum abgelaufen|Periodo di prova scaduto
+memberUntil|صالحة حتى|Valid until|Valable jusqu’au|Válido hasta|Gültig bis|Valido fino al
+memberStatus|الخطة الحالية|Current plan|Formule actuelle|Plan actual|Aktueller Tarif|Piano attuale
+memberManage|دبّر الاشتراك|Manage subscription|Gérer l’abonnement|Gestionar suscripción|Abo verwalten|Gestisci abbonamento
+memberCancel|لغي العضوية التجريبية|Cancel test membership|Annuler l’abonnement de test|Cancelar membresía de prueba|Testmitgliedschaft beenden|Annulla abbonamento di prova
+memberCancelAsk|واش تلغي العضوية؟ غتبقى Premium حتى تسالي المدة.|Cancel membership? Premium stays available until the period ends.|Annuler l’abonnement ? Premium reste disponible jusqu’à la fin de la période.|¿Cancelar membresía? Premium sigue disponible hasta el fin del período.|Mitgliedschaft beenden? Premium bleibt bis zum Ende verfügbar.|Annullare l’abbonamento? Premium resta disponibile fino a fine periodo.
+memberCanceled|تلغات العضوية التجريبية من نهاية المدة.|Test membership will end after this period.|L’abonnement de test prendra fin à la fin de la période.|La membresía de prueba terminará al final del período.|Die Testmitgliedschaft endet nach diesem Zeitraum.|L’abbonamento di prova terminerà a fine periodo.
+memberResume|تراجع على الإلغاء|Undo cancellation|Annuler la résiliation|Deshacer cancelación|Kündigung rückgängig machen|Annulla disdetta
+memberResumed|تلغى طلب إيقاف العضوية.|Cancellation undone.|Résiliation annulée.|Cancelación deshecha.|Kündigung rückgängig gemacht.|Disdetta annullata.
+memberExtend|مدّد شهر تجريبي|Simulate another month|Simuler un mois de plus|Simular otro mes|Weiteren Monat simulieren|Simula un altro mese
+memberLocked|ميزة Premium|Premium feature|Fonction Premium|Función Premium|Premium-Funktion|Funzione Premium
+memberLockedSub|هاد الميزة متاحة مع Premium. فعّل التجربة باش تستعملها.|This feature is in Premium. Activate the test membership to use it.|Cette fonction est incluse dans Premium. Activez le test pour l’utiliser.|Esta función está en Premium. Activa la prueba para usarla.|Diese Funktion ist in Premium enthalten. Aktiviere den Test zur Nutzung.|Questa funzione è in Premium. Attiva la prova per usarla.
+memberSee|شوف عضوية Premium|View Premium membership|Voir l’abonnement Premium|Ver membresía Premium|Premium-Mitgliedschaft ansehen|Vedi abbonamento Premium
+memberClose|رجع|Go back|Retour|Volver|Zurück|Indietro
+memberLocal|الحالة التجريبية محفوظة فهاد الجهاز لكل ملف شخصي. ما كاينش تجديد أو خصم تلقائي.|Test status is stored per profile on this device. No automatic renewals or charges.|L’état de test est enregistré par profil sur cet appareil. Aucun renouvellement ni débit automatique.|El estado de prueba se guarda por perfil en este dispositivo. Sin renovaciones ni cargos automáticos.|Der Teststatus wird pro Profil auf diesem Gerät gespeichert. Keine automatische Verlängerung oder Abbuchung.|Lo stato di prova è salvato per profilo su questo dispositivo. Nessun rinnovo o addebito automatico.
+`;
+  rows.trim().split('\n').forEach(function (row) {
+    const parts = row.split('|'), key = parts.shift();
+    TRANSLATIONS[key] = Object.fromEntries(['ar','en','fr','es','de','it'].map(function (lang,i) { return [lang,parts[i]]; }));
+  });
+
+  const baseRenderPage = renderPage, basePlannerPage = plannerPage, baseColorsPage = colorsPage;
+  const baseRunAction = runAction, baseReadProfileFile = readProfileFile;
+  const boardActions = ['boardAdd','boardClear','layerRemove','boardSave'];
+  NAV.push({group:'membershipGroup',items:[['membership','sparkle'],['subscription','user']]});
+  validPages.push('membership','subscription');
+  if (location.hash === '#membership' || location.hash === '#subscription') page = location.hash.slice(1);
+
+  function normalizedMembership(value) {
+    if (!value || value.plan !== 'premium' || !Number.isFinite(value.expiresAt) || value.expiresAt <= 0) return null;
+    return {plan:'premium',expiresAt:value.expiresAt,cancelAtPeriodEnd:!!value.cancelAtPeriodEnd};
+  }
+  function membershipStatus(profile, now) {
+    const m = normalizedMembership((profile || current()).demoMembership);
+    if (!m) return 'free';
+    if (m.expiresAt <= (now == null ? Date.now() : now)) return 'expired';
+    return m.cancelAtPeriodEnd ? 'ending' : 'active';
+  }
+  function premiumActive() { return ['active','ending'].includes(membershipStatus()); }
+  function nextMonth(time) {
+    const d = new Date(time), day = d.getDate();
+    const next = new Date(d.getFullYear(),d.getMonth()+1,1,d.getHours(),d.getMinutes(),d.getSeconds(),d.getMilliseconds());
+    const last = new Date(next.getFullYear(),next.getMonth()+1,0).getDate();
+    next.setDate(Math.min(day,last));
+    return next.getTime();
+  }
+  function activateTest() {
+    const p=current(), now=Date.now(), m=normalizedMembership(p.demoMembership);
+    p.demoMembership={plan:'premium',expiresAt:nextMonth(m && m.expiresAt>now ? m.expiresAt : now),cancelAtPeriodEnd:false};
+    persist(); closeDialog(); go('subscription'); toast(tr('memberActivated'));
+  }
+  function setRenewal(canceled) {
+    const p=current(), m=normalizedMembership(p.demoMembership);
+    if (!m || m.expiresAt<=Date.now()) { closeDialog(); go('subscription'); return; }
+    m.cancelAtPeriodEnd=canceled; p.demoMembership=m;
+    persist(); closeDialog(); updateShell(); toast(tr(canceled?'memberCanceled':'memberResumed'));
+  }
+  function memberButton(label, action, cls, id) {
+    return '<button type="button" class="' + (cls || 'secondary') + '" data-member-action="' + esc(action) + '"' +
+      (id ? ' data-id="' + esc(id) + '"' : '') + '>' + esc(tr(label)) + '</button>';
+  }
+  function planFeatures(keys) {
+    return '<ul class="member-features">' + keys.map(function(k) {
+      return '<li>' + icon('check','small') + '<span>' + esc(tr(k)) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function membershipPage() {
+    const status=membershipStatus();
+    return heading(tr('membership'),tr('memberIntro'),actionButton(tr('memberManage'),'navigate','user','secondary','subscription')) +
+      '<section class="member-hero"><div class="member-hero-copy"><span class="member-kicker">' + icon('sparkle','small') +
+      ' STYLE YOUR WAY · PREMIUM</span><h2>' + esc(tr('memberHero')) + '</h2><p>' + esc(tr('memberHeroSub')) +
+      '</p></div><div class="member-art" aria-hidden="true"><i></i><i></i><i></i></div></section>' +
+      '<div class="member-plans section"><article class="member-plan"><span class="member-label">' + esc(tr('memberFree')) +
+      '</span><h2>' + esc(tr('memberForever')) + '</h2><p>' + esc(tr('memberFreeSub')) + '</p>' +
+      planFeatures(['memberBase','memberWeek']) + '</article>' +
+      '<article class="member-plan member-plan-premium"><span class="member-label">Premium</span>' +
+      '<h2><bdi>49</bdi> <small>' + esc(tr('memberPerMonth')) + '</small></h2><p>' + esc(tr('memberPremiumSub')) + '</p>' +
+      planFeatures(['memberBase','memberWeek','memberMonth','tryon','memberColors']) +
+      (['active','ending'].includes(status) ? actionButton(tr('memberManage'),'navigate','user','primary','subscription') :
+        memberButton('memberTest','checkout','primary')) + '</article></div>' +
+      '<p class="member-note">' + esc(tr('memberDemo')) + '</p>';
+  }
+  function subscriptionPage() {
+    const status=membershipStatus(), m=normalizedMembership(current().demoMembership);
+    const label={free:'memberFree',active:'memberActive',ending:'memberEnding',expired:'memberExpired'}[status];
+    const date=m ? formatDate(new Date(m.expiresAt),{day:'numeric',month:'long',year:'numeric'}) : '';
+    return heading(tr('subscription'),tr('memberLocal')) + '<section class="member-status panel">' +
+      '<span class="member-label">' + esc(tr('memberStatus')) + '</span><h2>' + esc(tr(label)) + '</h2>' +
+      (date ? '<p>' + esc(tr('memberUntil')) + ' <strong>' + esc(date) + '</strong></p>' : '') +
+      '<p><bdi>49</bdi> ' + esc(tr('memberPerMonth')) + ' · ' + esc(tr('memberDemo')) + '</p>' +
+      '<div class="row member-actions">' +
+      (status==='active' ? memberButton('memberExtend','checkout','primary') + memberButton('memberCancel','cancel','secondary') :
+       status==='ending' ? memberButton('memberResume','resume','primary') : memberButton('memberTest','checkout','primary')) +
+      actionButton(tr('memberSee'),'navigate','sparkle','secondary','membership') + '</div></section>';
+  }
+  function lockedFeature() {
+    return '<section class="member-lock panel"><span class="member-label">' + icon('sparkle','small') + ' Premium</span>' +
+      '<h2>' + esc(tr('memberLocked')) + '</h2><p>' + esc(tr('memberLockedSub')) + '</p>' +
+      actionButton(tr('memberSee'),'navigate','sparkle','primary','membership') + '</section>';
+  }
+  function lockedDialog() {
+    openDialog(tr('memberLocked'),'<p>' + esc(tr('memberLockedSub')) + '</p><div class="dialog-actions">' +
+      actionButton(tr('memberClose'),'closeDialog','','secondary') +
+      actionButton(tr('memberSee'),'navigate','sparkle','primary','membership') + '</div>');
+  }
+  function checkoutDialog() {
+    openDialog(tr('memberCheckout'),'<div class="stack"><div class="member-checkout-price"><bdi>49</bdi> ' +
+      esc(tr('memberPerMonth')) + '</div><p>' + esc(tr('memberChoose')) + '</p><div class="notice">' +
+      esc(tr('memberDemo')) + '</div><div id="member-result" role="status" aria-live="polite"></div>' +
+      '<div class="dialog-actions">' + memberButton('memberDecline','decline','secondary') +
+      memberButton('memberSuccess','success','primary') + '</div></div>');
+  }
+  function cancelDialog() {
+    openDialog(tr('memberCancel'),'<p>' + esc(tr('memberCancelAsk')) + '</p><div class="dialog-actions">' +
+      actionButton(tr('memberClose'),'closeDialog','','secondary') + memberButton('memberCancel','confirmCancel','primary') + '</div>');
+  }
+  renderPage = function () {
+    if (page==='membership') return membershipPage();
+    if (page==='subscription') return subscriptionPage();
+    if (page==='tryon' && !premiumActive()) return heading(tr('tryon'),tr('tryonSub')) + lockedFeature();
+    return baseRenderPage();
+  };
+  plannerPage = function () {
+    if (!premiumActive() && calendarMode==='month') calendarMode='week';
+    let html=basePlannerPage();
+    if (!premiumActive()) html=html.replace(/<option value="month"[^>]*>[^<]*<\/option>/,function (option) {
+      return option.replace('</option>',' · Premium</option>');
+    });
+    return html;
+  };
+  colorsPage = function () {
+    const html=baseColorsPage();
+    if (premiumActive()) return html;
+    return html.replace(/<label class="field" style="max-width:230px">[\s\S]*?id="customColor"[^>]*><\/label>/,
+      memberButton('memberColors','locked','secondary'));
+  };
+  runAction = function (action,id,el) {
+    if (boardActions.includes(action) && !premiumActive()) { lockedDialog(); return; }
+    return baseRunAction(action,id,el);
+  };
+  readProfileFile = async function (file) {
+    const p=await baseReadProfileFile(file);
+    try {
+      const source=JSON.parse(await file.text()), m=normalizedMembership(source.profile && source.profile.demoMembership);
+      if (m) p.demoMembership=m;
+    } catch (_) {}
+    return p;
+  };
+  document.addEventListener('click',function (event) {
+    const el=event.target.closest('[data-member-action]');
+    if (!el) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    switch (el.dataset.memberAction) {
+      case 'checkout': checkoutDialog(); break;
+      case 'success': activateTest(); break;
+      case 'decline': {
+        const result=document.getElementById('member-result');
+        if (result) result.textContent=tr('memberDeclined');
+        break;
+      }
+      case 'cancel': cancelDialog(); break;
+      case 'confirmCancel': setRenewal(true); break;
+      case 'resume': setRenewal(false); break;
+      case 'locked': lockedDialog(); break;
+    }
+  },true);
+  document.addEventListener('change',function (event) {
+    const el=event.target;
+    if (el.id==='calendarMode' && el.value==='month' && !premiumActive()) {
+      event.stopImmediatePropagation(); el.value='week'; lockedDialog();
+    }
+    if (el.id==='customColor' && !premiumActive()) {
+      event.stopImmediatePropagation(); lockedDialog(); updateShell();
+    }
+  },true);
+  document.addEventListener('submit',function (event) {
+    if (event.target.id==='board-add-form' && !premiumActive()) {
+      event.preventDefault(); event.stopImmediatePropagation(); closeDialog(); lockedDialog();
+    }
+  },true);
+  let lastStatus=membershipStatus();
+  setInterval(function () {
+    const status=membershipStatus();
+    if (status!==lastStatus) { lastStatus=status; updateShell(); }
+  },60000);
+  renderShell();
+})();
+
 </script>
 </body></html>
